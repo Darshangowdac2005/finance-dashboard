@@ -1,140 +1,96 @@
-# 💰 Finance Dashboard Backend
+# Finance Dashboard Backend API
 
-## 🚀 Overview
+A Node.js and Express backend for managing financial records with role-based access control, dashboard analytics, spending insights, and rule-based anomaly detection.
 
-This project is a backend system for managing financial records with role-based access control.
+## Features
 
-Unlike basic CRUD systems, this backend introduces intelligent features such as insight generation and anomaly detection to simulate real-world fintech systems.
+### Core functionality
+- User and role management for Viewer, Analyst, and Admin roles.
+- Create, read, update, and delete financial records.
+- Filtering and pagination for record queries.
+- Dashboard summaries, trends, and category breakdowns.
 
----
+### Insights and anomaly detection
+- Time-based comparisons to highlight spending trends.
+- Rule-based checks that flag unusual financial records.
+- Dedicated endpoints for insights and detected anomalies.
 
-## 🔥 Features
+## Tech stack
 
-### Core Features
+- Node.js
+- Express 5
+- MongoDB with Mongoose
+- JSON Web Tokens (JWT)
+- bcryptjs
+- dotenv
 
-* User & Role Management (Viewer, Analyst, Admin)
-* Financial Records CRUD (Create, Read, Update, Delete)
-* Advanced Filtering & Pagination
-* Dashboard APIs (Summary, Trends, Category Breakdown)
+## Project structure
 
-### 🧠 Intelligent Features
+The code is organised into routes, controllers, services, models, middleware, and database configuration to separate HTTP handling from business logic.
 
-* **Insight Engine** → Detects spending trends using time-based comparison
-* **Anomaly Detection** → Flags unusual expenses using rule-based logic with edge case handling
+## Run locally
 
----
+### Requirements
 
-## 🏗️ Architecture
+- Node.js and npm
+- A MongoDB instance or MongoDB Atlas connection string
 
-The backend follows a layered architecture:
-
-* **Routes** → Define API endpoints
-* **Controllers** → Handle request & response logic
-* **Services** → Contain business logic (insights, anomaly detection)
-* **Models** → Define database schemas
-
-This separation ensures scalability, maintainability, and clean code structure.
-
----
-
-## 🛠️ Tech Stack
-
-* Node.js
-* Express.js
-* MongoDB (Mongoose)
-* JWT Authentication
-
----
-
-## 🔐 Role Permissions
-
-| Role    | Access           |
-| ------- | ---------------- |
-| Viewer  | Read-only access |
-| Analyst | Read + Insights  |
-| Admin   | Full control     |
-
----
-
-## ⚙️ Setup
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Darshangowdac2005/finance-backend-nodejs
-cd finance-backend-nodejs
+git clone https://github.com/Darshangowdac2005/finance-dashboard.git
+cd finance-dashboard
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file in the repository root:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=replace_with_a_long_random_secret
+PORT=5000
+NODE_ENV=development
+```
+
+Do not commit your real `.env` file or credentials.
+
+### 4. Start the API
+
+```bash
 npm run dev
 ```
 
----
+The server starts on port `5000` by default, or the port configured through `PORT`.
 
-## 🔐 Environment Variables
+## API overview
 
-Create a `.env` file in the root directory:
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | API health check |
+| `/api/auth` | Authentication and user management |
+| `/api/users` | User-related operations |
+| `/api/records` | Financial record operations |
+| `/api/dashboard` | Dashboard summaries and analytics |
+| `/api/insights` | Spending insights |
+| `/api/records/anomalies` | Rule-based anomaly results |
+| `/api/dev` | Development utilities |
 
-```
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-PORT=5000
-```
+The API returns JSON responses. Refer to the route files for request bodies, query parameters, and authentication requirements.
 
----
+## Important notes
 
-## 📌 API Endpoints
+- MongoDB must be reachable through `MONGO_URI` before the server starts.
+- Protected routes require the expected JWT authentication.
+- The anomaly checks are rule-based; they should not be represented as a trained fraud-detection model.
+- Use development data for local testing. Do not place real financial or personal data in a public demo.
 
-* `/api/auth` → Authentication & user management
-* `/api/records` → Financial records CRUD
-* `/api/dashboard` → Summary, trends, category analytics
-* `/api/insights` → Intelligent financial insights
-* `/api/records/anomalies` → Detect unusual transactions
-* `/api/dev/seed` → Seed test data (for development)
+## Author
 
----
-
-## 📊 Sample API Response
-
-### GET `/api/insights`
-
-```json
-{
-  "success": true,
-  "data": {
-    "insights": [
-      "Your Food spending increased by 34.5% compared to last week."
-    ]
-  }
-}
-```
-
----
-
-## ✨ Why This Project is Unique
-
-While many backend projects stop at basic CRUD operations, this system introduces **algorithmic intelligence** to provide meaningful insights:
-
-* Time-based trend analysis
-* Rule-based anomaly detection
-* Real-world financial behavior simulation
-
-This reflects real fintech backend patterns where systems actively assist users rather than just store data.
-
----
-
-## 💡 Key Highlight
-
-> This backend goes beyond CRUD by incorporating rule-based financial intelligence including anomaly detection and trend-based insights, demonstrating real-world backend design and product thinking.
-
----
-
-## 🚀 Future Improvements
-
-* Authentication enhancements (refresh tokens)
-* Rate limiting & security improvements
-* API documentation (Swagger)
-* Deployment (Render / Railway)
-* Unit & integration testing
-
----
-
-## 👨‍💻 Author
-
-Darshan Gowda
+Darshan Gowda C.
